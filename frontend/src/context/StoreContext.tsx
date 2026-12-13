@@ -33,6 +33,7 @@ import {
 } from '../services/preferences';
 import { translateText } from '../data/translations';
 import { formatCents, formatDate, formatMoney } from '../utils/format';
+import { createUuid } from '../utils/uuid';
 
 const ROUTES: Route[] = [
   'shop',
@@ -309,7 +310,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
 
   const pushToast = useCallback(
     (message: string, tone: ToastItem['tone'] = 'success', badge?: string) => {
-      const id = crypto.randomUUID();
+      const id = createUuid();
       setToasts((prev) => [...prev.slice(-3), { id, message, tone, badge }]);
       window.setTimeout(() => dismissToast(id), 3400);
     },
@@ -552,12 +553,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         .getMe()
         .then(async (me) => {
           setUser(me);
-          if (me.role === 'admin') {
-            if (readRouteFromHash() === 'account') {
-              setAdminSectionState('overview');
-              navigate('admin', true);
-            }
-          } else {
+          if (me.role !== 'admin') {
             const [c, o] = await Promise.all([api.getCart(), api.getMyOrders()]);
             setServerCart(c);
             setOrders(o);

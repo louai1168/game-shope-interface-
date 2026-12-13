@@ -330,13 +330,21 @@ export function AdminPage() {
           <div className="admin-top-actions">
             <PreferenceControls className="admin-preferences" />
             <span className="admin-top-divider" />
-            <span className="admin-top-user">
-              <b>{user.name}</b>
-              <small>Administrator</small>
-            </span>
-            <span className="admin-avatar">
-              {user.name.slice(0, 1).toUpperCase()}
-            </span>
+            <button
+              type="button"
+              className="admin-profile-trigger"
+              onClick={() => navigate('account')}
+              aria-label={t('Administrator profile')}
+              title={t('Administrator profile')}
+            >
+              <span className="admin-top-user">
+                <b>{user.name}</b>
+                <small>Administrator</small>
+              </span>
+              <span className="admin-avatar">
+                {user.name.slice(0, 1).toUpperCase()}
+              </span>
+            </button>
           </div>
         </header>
 

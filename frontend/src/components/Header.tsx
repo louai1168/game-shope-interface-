@@ -262,9 +262,7 @@ export function Header() {
             whileHover={{ scale: 1.06 }}
             whileTap={{ scale: 0.94 }}
             className="icon-button"
-            onClick={() =>
-              navigate(user?.role === 'admin' ? 'admin' : 'account')
-            }
+            onClick={() => navigate('account')}
             aria-label="Account"
             title={user ? `${user.name} (${user.role})` : t('Sign in')}
           >

@@ -14,6 +14,7 @@ import type {
   SupportTicket,
   StorefrontNewsItem,
 } from '../types';
+import { createUuid } from '../utils/uuid';
 
 const STORAGE_KEYS = {
   token: 'pixel-jinx:jwt:v3',
@@ -145,7 +146,7 @@ class DistributedApiClient {
       // ignore malformed storage
     }
 
-    const freshKey = crypto.randomUUID();
+    const freshKey = createUuid();
     const ticket: StoredIdempotencyTicket = { key: freshKey, snapshotHash };
     sessionStorage.setItem(STORAGE_KEYS.checkoutIkey, JSON.stringify(ticket));
     return freshKey;
@@ -224,7 +225,7 @@ class DistributedApiClient {
 
     const serverMs = Number(resp.headers.get('x-response-time-ms'));
     const trace: HopTrace = {
-      id: crypto.randomUUID(),
+      id: createUuid(),
       timestamp: new Date().toISOString(),
       method,
       path,
